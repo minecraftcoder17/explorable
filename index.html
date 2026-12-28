@@ -5,9 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>My Website</title>
+    <title>How do Rubik's cubes work? - Explorable</title>
     <link rel="stylesheet" href="./style.css">
-    <link rel="icon" href="./favicon.ico" type="image/x-icon">
 
 </head>
 
@@ -17,7 +16,7 @@
     <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 
         <ul class="dashed">
-    A Rubik's cube is composed of three different pieces types:
+    A Rubik's cube is composed of three different basic piece types:
     <br><br>
             <li>Edge pieces</li>
             <li>Corner pieces</li>
@@ -45,13 +44,17 @@
     <model-viewer src="cube-layer.glb" alt="A 3D model" camera-controls disable-zoom disable-pan orbit-sensitivity="0.5"
         scale="2 2 2" interaction-prompt="none"></model-viewer>
     </div>
-    <p>When turning the cube, this layer would form the group of pieces that rotate around a center for each turn. As you can see from the model above, the internal mechanism of the cube is made of spherical shells. This allows them to rotate freely. </p>
+    <p>When turning the cube, this layer would form the group of pieces that rotate around a center for each turn.</p>
     <div style="display: flex; gap: 16px;">
     <model-viewer src="slicelayer.glb" alt="A 3D model" camera-controls disable-zoom disable-pan orbit-sensitivity="0.5"
         scale="2 2 2" interaction-prompt="none"></model-viewer>
     </div>
-    <p>As a side note, not all cubes have mechanisms that look exactly the same. However, the concepts behind this design are used in almost all twisty puzzles.</p>
-
+    <p>Shown above is the ring of pieces that form the middle layer of the puzzle. This forms a circular band that fits inside the circle in the edge layer of the cube. </p>
+    <p>As a side note, not all cubes have mechanisms that look exactly the same. However, the concepts behind this design are used in a wide variety twisty puzzles. (The term "Twisty puzzles" is used to refer to puzzles that are scrambled and solved by moving around groups of pieces. In this case, the Rubik's cube is a twisty puzzle because it is solved by rotating the faces of the cube.)</p>
+    <p> As you can see from the models above, the internal mechanism of the cube forms spherical shells. These shells hold each other in place, and since the center pieces are attached to the core, they allow the rest of the pieces to be held in place. However, since the shells are spherical, they can be rotated in each other, allowing the layers of the cube to rotate.</p>
+    <br><br><br>
+    <h2>Big Cubes</h2>
+    <p>Although the 3x3 is the most common cube, there are [gtg - todo : update later]</p>
     <canvas width="500px" height="500px" id="myCanvas"></canvas>
     <p style="text-align: center;"><i>Drag the slider to change the number of layers!</i></p>
     <input type="range" min="1" max="49" value="3" class="slider" id="sliderange" width=400px>
