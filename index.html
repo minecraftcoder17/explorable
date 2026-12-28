@@ -65,7 +65,7 @@
             ctx.lineTo(x1b*(1-percent)+x2b*(percent), y1b*(1-percent)+y2b*(percent));
             ctx.closePath();
             ctx.strokeStyle = "black";
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2-document.getElementById("sliderange").value/50;
             ctx.stroke(); 
         }
 
@@ -78,7 +78,52 @@
             document.getElementById("paragraph").textContent = text[value]
             document.getElementById("order").textContent = value+"x"+value
             document.getElementById("myCanvas").width = 500
-            if(value>6){}
+
+            let polygonctx = document.getElementById("myCanvas").getContext("2d");
+            polygonctx.beginPath();
+            polygonctx.moveTo(0,100);
+            polygonctx.lineTo(250,0);
+            polygonctx.lineTo(500,100);
+            polygonctx.lineTo(250,200);
+            polygonctx.closePath();
+            polygonctx.fillStyle = "Red";
+            polygonctx.fill(); 
+            polygonctx.beginPath();
+            polygonctx.moveTo(0,100);
+            polygonctx.lineTo(0,400);
+            polygonctx.lineTo(250,500);
+            polygonctx.lineTo(250,200);
+            polygonctx.closePath();
+            polygonctx.fillStyle = "White";
+            polygonctx.fill(); 
+            polygonctx.beginPath();
+            polygonctx.moveTo(500,100);
+            polygonctx.lineTo(500,400);
+            polygonctx.lineTo(250,500);
+            polygonctx.lineTo(250,200);
+            polygonctx.closePath();
+            polygonctx.fillStyle = "Lime";
+            polygonctx.fill(); 
+
+            if(value>=6){
+                for (let i = 0; i <= 1; i++){
+                    drawline(0,100,250,0,250,200,500,100,i)
+                    drawline(0,100,250,200,250,0,500,100,i)
+                    drawline(0,100,0,400,250,200,250,500,i)
+                    drawline(0,100,250,200,0,400,250,500,i)
+                    drawline(500,100,500,400,250,200,250,500,i)
+                    drawline(500,100,250,200,500,400,250,500,i)
+                }
+                squishvalue = 0.65
+                for (let i = 0; i <= value-2; i++){
+                    drawline(0,100,250,0,250,200,500,100,squishvalue * (i/(value-2)-0.5) + 0.5)
+                    drawline(0,100,250,200,250,0,500,100,squishvalue * (i/(value-2)-0.5) + 0.5)
+                    drawline(0,100,0,400,250,200,250,500,squishvalue * (i/(value-2)-0.5) + 0.5)
+                    drawline(0,100,250,200,0,400,250,500,squishvalue * (i/(value-2)-0.5) + 0.5)
+                    drawline(500,100,500,400,250,200,250,500,squishvalue * (i/(value-2)-0.5) + 0.5)
+                    drawline(500,100,250,200,500,400,250,500,squishvalue * (i/(value-2)-0.5) + 0.5)
+                }
+            }
             else{
             for (let i = 0; i <= value; i++){
                 drawline(0,100,250,0,250,200,500,100,i/(value))
