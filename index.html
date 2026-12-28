@@ -23,9 +23,7 @@
         </ul>
     <p>A standard cube has six center pieces (each attached to the core of the cube), twelve edge pieces that are held in place by the edge pieces, and eight corner pieces that are held in place by the edge pieces. 
         You can view a model of each piece type below.</p>
-    </p>
-    <p>A Rubik's cube is composed of three different types of pieces : Edge pieces, corner pieces, and center pieces.
-        You can view a model of each piece type below.</p>        
+      
     <br>
     <div style="display: flex; gap: 16px;">
         <model-viewer src="cube-edge.glb" alt="A 3D model of a Rubik's cube edge piece" camera-controls disable-zoom disable-pan
@@ -39,11 +37,27 @@
 
     </div>
     <p>Try dragging these models to see how each part is made!</p>
-    <p>As a side note, not all cubes have mechanisms that look exactly the same. However, the concepts behind this design are used in almost all twisty puzzles.</p>
+    <p>Because there are three piece types, and the piece types stay in the same groups (since there is no way to put an edge piece in a corner spot after a turn, and vice versa), the internal mechanism of the cube remains the same after each turn. This means that the mechanism works the same way regardless of whether the cube is solved or not.</p>  
+    <p>The below model shows how these pieces fit together to form a layer of a Rubik's cube. In an actual cube, the center piece in the layer would be attached to the core of a cube such that it could rotate freely.</p>
     <div style="display: flex; gap: 16px;">
     <model-viewer src="cube-layer.glb" alt="A 3D model" camera-controls disable-zoom disable-pan orbit-sensitivity="0.5"
         scale="2 2 2" interaction-prompt="none"></model-viewer>
     </div>
+    <p>When turning the cube, this layer would form the group of pieces that rotate around a center for each turn. As you can see from the model above, the internal mechanism of the cube is made of spherical shells. This allows them to rotate freely. </p>
+    <div style="display: flex; gap: 16px;">
+    <model-viewer src="slicelayer.glb" alt="A 3D model" camera-controls disable-zoom disable-pan orbit-sensitivity="0.5"
+        scale="2 2 2" interaction-prompt="none"></model-viewer>
+    </div>
+    <p>As a side note, not all cubes have mechanisms that look exactly the same. However, the concepts behind this design are used in almost all twisty puzzles.</p>
+
+
+    <script>
+        document.getElementById("range").addEventListener("input", () => {
+            document.getElementById("paragraph").textContent = document.getElementById("range").value
+        });
+    </script>
+    <input type="range" min="1" max="10" value="3" class="slider" id="range">
+    <p id="paragraph">1324</p>
 
 </body>
 
